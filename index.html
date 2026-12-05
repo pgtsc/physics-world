@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics World</title>
+    <script src="tailwindcss.js"></script>
+
+    <!-- Google Fonts: Hind Siliguri & Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- KaTeX for Formula & Math Rendering -->
+    <link rel="stylesheet" href="katex.min.css">
+    <script defer src="katex.min.js"></script>
+    <script defer src="auto-render.min.js"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        serif: ['"Noto Serif Bengali"', 'serif'],
+                        heading: ['"Noto Serif Bengali"', 'sans-serif'],
+                    },
+                    colors: {
+                        cosmos: {
+                            800: '#0f172a',
+                            900: '#090d16',
+                            950: '#04060b',
+                        },
+                        electric: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        },
+                        quantum: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        },
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#1e1b4b' },
+                        accent: { 500: '#10b981', 600: '#059669' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <a href="#home" onclick="navigateToSection('home')" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-primary-700 to-indigo-500 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-atom text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-xl sm:text-2xl font-bold text-primary-900 leading-tight">পদার্থ বিজ্ঞানের ভুবনে</h1>
+                        <p class="text-xs text-slate-500 font-medium hidden sm:block">নবম-দশম ও একাদশ-দ্বাদশ শ্রেণি</p>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" onclick="navigateToSection('home')" class="text-slate-700 hover:text-primary-600 font-semibold transition">হোম</a>
+                    <a href="#class-selector" onclick="navigateToSection('class-selector')" class="text-slate-700 hover:text-primary-600 font-semibold transition">শ্রেণি ও অধ্যায়</a>
+                    <a href="#features" onclick="navigateToSection('features')" class="text-slate-700 hover:text-primary-600 font-semibold transition">বৈশিষ্ট্যসমূহ</a>
+                </nav>
+
+                <div class="flex items-center gap-2 sm:gap-3" id="authHeaderControls">
+                    <a href="register.html" class="border border-primary-200 text-primary-700 hover:bg-primary-50 text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>লগইন</span>
+                    </a>
+                    <a href="https://pgtsc.github.io/physics" class="bg-primary-600 hover:bg-primary-700 text-white text-sm sm:text-base font-semibold px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span class="hidden sm:inline">Physics Master</span>
+                        <span class="sm:hidden">অধ্যায়</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="home-view" class="flex-grow">
+        <!-- নতুন হিরো সেকশন (Physics Hero Section) -->
+        <section id="home" class="physics-hero-bg text-white relative overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-slate-800">
+            <!-- ভাসমান পদার্থবিজ্ঞানের সূত্রাবলি (Floating Physics Formulas) -->
+            <div class="hidden lg:block absolute top-14 left-10 text-sky-400/20 font-mono text-2xl font-bold animate-float-1 select-none">E = mc²</div>
+            <div class="hidden lg:block absolute bottom-16 left-20 text-indigo-400/20 font-mono text-xl font-bold animate-float-2 select-none">F = ma</div>
+            <div class="hidden md:block absolute top-16 right-16 text-cyan-400/20 font-mono text-2xl font-bold animate-float-3 select-none">λ = h / p</div>
+            <div class="hidden lg:block absolute bottom-14 right-24 text-sky-300/20 font-mono text-xl font-bold animate-float-1 select-none">v = u + at</div>
+            <div class="hidden xl:block absolute top-1/2 left-8 text-emerald-400/15 font-mono text-lg font-bold animate-float-2 select-none">V = IR</div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- বাম পাশের টেক্সট কন্টেন্ট -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-quantum-400 text-sm font-semibold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-quantum-400 animate-ping"></span>
+                            <span>SSC ও HSC পদার্থবিজ্ঞানের পূর্ণাঙ্গ ডিজিটাল ল্যাব</span>
+                        </div>
+
+                        <h2 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                            প্রকৃতির রহস্য জানো, <br />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-quantum-400 via-sky-300 to-indigo-300">
+                                যুক্তি ও বিজ্ঞানের আলোয়
+                            </span>
+                        </h2>
+
+                        <p class="text-slate-300 text-base sm:text-xl leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                            বলবিদ্যা থেকে কোয়ান্টাম ফিজিক্স—প্রতিটি অধ্যায়ের সহজ তাত্ত্বিক ব্যাখ্যা, সূত্রের প্রতিপাদন, চিত্রভিত্তিক ধারণা এবং সৃজনশীল ও গাণিতিক সমস্যার সমাধান এখন হাতের মুঠোয়।
+                        </p>
+
+                        <!-- CTA বাটনসমূহ -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <button onclick="selectClassFromHero('ssc')" class="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-electric-500 to-quantum-600 hover:from-electric-400 hover:to-quantum-500 text-white font-bold rounded-xl shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-2.5 text-lg">
+                                <i class="fa-solid fa-rocket"></i>
+                                <span>নবম-দশম শ্রেণি (SSC)</span>
+                            </button>
+                            <button onclick="selectClassFromHero('hsc')" class="w-full sm:w-auto px-7 py-3.5 bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-600 font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2.5 text-lg">
+                                <i class="fa-solid fa-atom text-quantum-400"></i>
+                                <span>একাদশ-দ্বাদশ শ্রেণি (HSC)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ডান পাশের ইন্টারেক্টিভ SVG পরমাণু ও তরঙ্গ ইলাস্ট্রেশন -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+                            <!-- গ্লোয়িং ব্যাকড্রপ -->
+                            <div class="absolute inset-0 bg-sky-500/20 rounded-full blur-3xl"></div>
+
+                            <!-- কাস্টম SVG পরমাণু ও তরঙ্গ মডেল -->
+                            <svg viewBox="0 0 300 300" class="w-full h-full relative z-10 drop-shadow-[0_0_15px_rgba(56,189,248,0.4)]">
+                                <defs>
+                                    <radialGradient id="nucleusGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#38bdf8" />
+                                        <stop offset="60%" stop-color="#0284c7" />
+                                        <stop offset="100%" stop-color="#1e1b4b" />
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- ইলেকট্রন কক্ষপথ ১ -->
+                                <g class="animate-orbit-slow">
+                                    <ellipse cx="150" cy="150" rx="125" ry="45" fill="none" stroke="rgba(56, 189, 248, 0.45)" stroke-width="2" transform="rotate(30 150 150)" />
+                                    <circle cx="258" cy="212" r="6" fill="#22d3ee" />
+                                </g>
+
+                                <!-- ইলেকট্রন কক্ষপথ ২ -->
+                                <g class="animate-orbit-reverse">
+                                    <ellipse cx="150" cy="150" rx="125" ry="45" fill="none" stroke="rgba(129, 140, 248, 0.45)" stroke-width="2" transform="rotate(-30 150 150)" />
+                                    <circle cx="42" cy="212" r="6" fill="#818cf8" />
+                                </g>
+
+                                <!-- ইলেকট্রন কক্ষপথ ৩ -->
+                                <g class="animate-orbit-slow">
+                                    <ellipse cx="150" cy="150" rx="125" ry="45" fill="none" stroke="rgba(52, 211, 153, 0.4)" stroke-width="2" transform="rotate(90 150 150)" />
+                                    <circle cx="150" cy="25" r="6" fill="#34d399" />
+                                </g>
+
+                                <!-- কেন্দ্রীয় নিউক্লিয়াস -->
+                                <circle cx="150" cy="150" r="26" fill="url(#nucleusGrad)" />
+                                <circle cx="143" cy="143" r="7" fill="rgba(255,255,255,0.6)" />
+                                <text x="150" y="155" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="13" font-weight="bold">Φ(x)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- সংক্ষিপ্ত পরিসংখ্যান বার -->
+                <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-slate-900/70 backdrop-blur-md border border-slate-800 rounded-2xl p-4 text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-quantum-400">৩৫টি</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">পূর্ণাঙ্গ NCTB অধ্যায়</div>
+                    </div>
+                    <div class="bg-slate-900/70 backdrop-blur-md border border-slate-800 rounded-2xl p-4 text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-white">৩টি বই</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">SSC ও HSC ১ম-২য় পত্র</div>
+                    </div>
+                    <div class="bg-slate-900/70 backdrop-blur-md border border-slate-800 rounded-2xl p-4 text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-quantum-400">সূত্র ও তত্ত্ব</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">সহজ চিত্রসহ ব্যাখ্যা</div>
+                    </div>
+                    <div class="bg-slate-900/70 backdrop-blur-md border border-slate-800 rounded-2xl p-4 text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-white">গাণিতিক সমস্যা</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">বোর্ড স্ট্যান্ডার্ড সমাধান</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- শ্রেণি ও অধ্যায় নির্বাচন সেকশন -->
+        <section id="class-selector" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-primary-600 font-bold text-sm uppercase tracking-wider">পাঠ্যক্রম নির্বাচন</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-1">তোমার শ্রেণি ও পত্র বেছে নাও</h2>
+                <p class="text-slate-600 mt-2 text-base sm:text-lg">যে অধ্যায়ে ক্লিক করবে কেবল সেই অধ্যায়ের ডাটা গুগল শিট থেকে এসে লোড হবে</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-8">
+                <button id="btn-class-ssc" onclick="selectMainClass('ssc')" class="group text-left p-6 rounded-2xl border-2 transition-all duration-200 flex items-center justify-between bg-white border-primary-600 shadow-md ring-4 ring-primary-50">
+                    <div class="flex items-center gap-4">
+                        <div id="icon-class-ssc" class="w-14 h-14 rounded-2xl bg-primary-600 text-white flex items-center justify-center text-2xl font-serif font-bold shadow-sm transition">
+                            ৯-১০
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-primary-600 bg-primary-50 px-2.5 py-0.5 rounded-md">মাধ্যমিক (SSC)</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">নবম-দশম শ্রেণি</h3>
+                            <p class="text-sm text-slate-500">পদার্থবিজ্ঞান (১৪টি অধ্যায়)</p>
+                        </div>
+                    </div>
+                    <div id="check-class-ssc" class="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-check text-sm"></i>
+                    </div>
+                </button>
+
+                <button id="btn-class-hsc" onclick="selectMainClass('hsc')" class="group text-left p-6 rounded-2xl border-2 transition-all duration-200 flex items-center justify-between bg-white border-slate-200 hover:border-primary-300 shadow-sm">
+                    <div class="flex items-center gap-4">
+                        <div id="icon-class-hsc" class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-700 group-hover:bg-primary-100 group-hover:text-primary-700 flex items-center justify-center text-2xl font-serif font-bold transition">
+                            ১১-১২
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md">উচ্চ মাধ্যমিক (HSC)</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">একাদশ-দ্বাদশ শ্রেণি</h3>
+                            <p class="text-sm text-slate-500">পদার্থবিজ্ঞান ১ম ও ২য় পত্র (২১টি অধ্যায়)</p>
+                        </div>
+                    </div>
+                    <div id="check-class-hsc" class="w-8 h-8 rounded-full border-2 border-slate-200 text-transparent flex items-center justify-center">
+                        <i class="fa-solid fa-check text-sm"></i>
+                    </div>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                <div id="paper-tabs" class="flex flex-wrap items-center gap-2 sm:gap-3"></div>
+
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="chapter-search" oninput="filterChapters()" placeholder="অধ্যায়ের নাম বা নম্বর লিখুন..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white transition">
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-2 border-b border-slate-200 pb-4">
+                <div>
+                    <h3 id="current-subject-title" class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-2.5 h-7 bg-emerald-500 rounded-full inline-block"></span>
+                        <span>নবম-দশম শ্রেণি — পদার্থবিজ্ঞান</span>
+                    </h3>
+                    <p id="current-subject-subtitle" class="text-sm text-slate-500 mt-0.5">যেকোনো অধ্যায় ওপেন করতে লগইন থাকতে হবে</p>
+                </div>
+                <span id="chapter-count-badge" class="self-start sm:self-auto bg-primary-50 text-primary-700 font-semibold text-sm px-3.5 py-1.5 rounded-lg border border-primary-100">
+                    মোট ১৪টি অধ্যায়
+                </span>
+            </div>
+
+            <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+
+            <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-700">কোনো অধ্যায় খুঁজে পাওয়া যায়নি!</h4>
+                <p class="text-slate-500 text-sm mt-1">অনুগ্রহ করে অন্য কোনো নাম বা নম্বর দিয়ে অনুসন্ধান করুন।</p>
+                <button onclick="clearSearch()" class="mt-4 px-4 py-2 bg-primary-600 text-white text-sm font-semibold rounded-lg hover:bg-primary-700 transition">সকল অধ্যায় দেখুন</button>
+            </div>
+        </section>
+
+        <!-- প্ল্যাটফর্মের বৈশিষ্ট্যসমূহ -->
+        <section id="features" class="bg-slate-100/80 border-t border-slate-200 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">কেন এই ওয়েবসাইট?</span>
+                    <h2 class="font-serif text-3xl font-bold text-slate-900 mt-1">শিক্ষার্থীদের জন্য বিশেষ সুবিধাসমূহ</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-primary-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-chalkboard"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">সাদা খাতায় ধাপে ধাপে সমাধান</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">প্রদত্ত রাশি, সূত্র, চিত্র ও গাণিতিক সমাধান খাতার পাতায় ধাপে ধাপে প্রদর্শিত হয়।</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-table"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">বই ও অধ্যায়ভিত্তিক শিট</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">প্রতিটি বইয়ের আলাদা শিট এবং `chapter1`, `chapter2` ট্যাব থেকে নির্ভুল ডেটা আসে।</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">নিয়ন্ত্রণযোগ্য প্লে ও গতি</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">শুরু, পজ, আবার লিখুন, সব দেখুন এবং লেখার গতি নিজের সুবিধা অনুযায়ী বদলানো যায়।</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">যেকোনো ডিভাইসে পাঠযোগ্য</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">মোবাইল, ট্যাবলেট বা কম্পিউটার—সব স্ক্রিনে সহজে ব্যবহারযোগ্য ও পরিষ্কার।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- নির্বাচিত অধ্যায়ের ভিউ (Chapter Problems View) -->
+    <section id="chapter-page-view" class="hidden flex-grow bg-slate-50 pb-16 fade-in">
+        <div class="bg-primary-900 text-white py-8 sm:py-12 physics-hero-bg">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <button onclick="backToHome()" class="inline-flex items-center gap-2 text-emerald-300 hover:text-white font-semibold text-sm transition bg-white/10 px-3.5 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>অধ্যায় তালিকায় ফিরে যান</span>
+                    </button>
+
+                    <button id="refreshChapterBtn" onclick="refreshCurrentChapter()" class="inline-flex items-center gap-2 text-indigo-100 hover:text-white font-semibold text-sm transition bg-white/10 px-3.5 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>রিফ্রেশ করুন</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-indigo-200 mb-3">
+                    <a href="#home" onclick="navigateToSection('home')" class="hover:text-white">হোম</a>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span id="cp-class-name">নবম-দশম শ্রেণি</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span id="cp-paper-name">পদার্থবিজ্ঞান</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span id="cp-chapter-badge" class="text-emerald-300 font-semibold">অধ্যায় ১</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span id="cp-tab-name" class="font-mono text-xs bg-white/10 px-2 py-0.5 rounded">chapter1</span>
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h1 id="cp-title" class="font-serif text-3xl sm:text-4xl font-bold text-white">ভৌত রাশি ও পরিমাপ</h1>
+                        <p id="cp-desc" class="text-indigo-100 mt-2 max-w-2xl">যেকোনো সমস্যার সমাধান দেখতে "সমাধান দেখুন" বাটনে ক্লিক করুন</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 px-5 py-3 rounded-2xl text-center self-start">
+                        <div class="text-xs text-indigo-200">প্রধান সূত্র</div>
+                        <div id="cp-formula" class="font-serif text-xl sm:text-2xl font-bold text-emerald-300 mt-0.5">L = [M⁰L¹T⁰]</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+            <div id="problemList" class="flex flex-col gap-5">
+                <div class="state-box">সার্ভার থেকে Data লোড হচ্ছে...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফুল-স্ক্রিন এক্সপ্যান্ডেবল সাদা খাতা ওভারলে -->
+    <div class="sheet-overlay" id="sheetOverlay" aria-hidden="true">
+        <div class="notebook-sheet">
+            <div class="sheet-header">
+                <button class="back-btn" id="backBtn">← ফিরে যান</button>
+                <div class="sheet-title" id="sheetTitle">সমাধান খাতা</div>
+                <span class="page-badge" id="pageBadge">পৃষ্ঠা ১</span>
+            </div>
+
+            <div class="paper-canvas" id="paperCanvas"></div>
+        </div>
+
+        <div class="sheet-footer">
+            <div class="controls">
+                <button id="play">▶ শুরু</button>
+                <button id="pause">Ⅱ Pause</button>
+                <button id="reset">↻ আবার লিখুন</button>
+                <button id="instantBtn">⚡ সব দেখুন</button>
+                <select id="speed">
+                    <option value="100">ধীর গতি</option>
+                    <option value="20" selected>স্বাভাবিক</option>
+                    <option value="8">দ্রুত গতি</option>
+                    <option value="1">অতি দ্রুত</option>
+                </select>
+            </div>
+            <div class="controls">
+                <span class="status" id="status">প্রস্তুত</span>
+                <div class="progress"><span id="bar"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ফুটার (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-white">পদার্থবিজ্ঞানের ভুবন</span>
+                        <p class="text-xs text-slate-400">নবম-দশম ও একাদশ-দ্বাদশ শ্রেণির ডিজিটাল ফিজিক্স শিক্ষা</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#home" onclick="navigateToSection('home')" class="hover:text-emerald-400 transition">হোম পেজ</a>
+                    <a href="#class-selector" onclick="selectClassFromHero('ssc')" class="hover:text-emerald-400 transition">নবম-দশম শ্রেণি</a>
+                    <a href="#class-selector" onclick="selectClassFromHero('hsc')" class="hover:text-emerald-400 transition">একাদশ-দ্বাদশ শ্রেণি</a>
+                    <a href="#features" onclick="navigateToSection('features')" class="hover:text-emerald-400 transition">বৈশিষ্ট্যসমূহ</a>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-500">
+                © ২০২৬ পদার্থবিজ্ঞানের ভুবন। সর্বস্বত্ব সংরক্ষিত। শিক্ষার্থীদের সহজ পদার্থবিজ্ঞান শিক্ষার উদ্দেশ্যে নির্মিত।
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
